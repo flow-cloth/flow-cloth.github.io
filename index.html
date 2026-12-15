@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="description"
+      content="The CloSE Representation for folding clothes"
+    />
+    <meta name="keywords" content="Clothes, Representation, Manipulation, dGLI" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CloSE</title>
+
+    <link
+      href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./static/css/bulma.min.css" />
+    <link rel="stylesheet" href="./static/css/bulma-carousel.min.css" />
+    <link rel="stylesheet" href="./static/css/bulma-slider.min.css" />
+    <script
+      src="https://kit.fontawesome.com/e038779150.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ></script>
+
+    <link rel="stylesheet" href="../css/academicons.min.css" />
+
+    <script
+      defer
+      src="https://use.fontawesome.com/releases/v5.3.1/js/all.js"
+    ></script>
+    <link rel="stylesheet" href="./static/css/index.css" />
+    <link rel="icon" href="../img/webico.ico" />
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="./static/js/bulma-carousel.min.js"></script>
+    <script src="./static/js/bulma-slider.min.js"></script>
+    <script src="./static/js/index.js"></script>
+  </head>
+  <body>
+    <style>
+      .grad_text {
+        background: -webkit-linear-gradient(right, #0039f5, #dedbd8, #ff8000);
+        -webkit-background-clip: text;
+        background-clip: text; /* Standard property for future compatibility */
+        -webkit-text-fill-color: transparent;
+      }
+    </style>
+
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+      <div class="navbar-brand">
+        <a
+          role="button"
+          class="navbar-burger"
+          aria-label="menu"
+          aria-expanded="false"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+              <h1 class="title is-1 publication-title">
+                FlowCloth: Real-Time Cloth State Estimation for Robotic Manipulation via Conditional Flow Matching
+              </h1>
+
+              <div class="column has-text-centered">
+                <div class="publication-links">
+                  <!-- PDF Link. -->
+                  <span class="link-block">
+                    <a
+                      href="./media/Paper/paper.pdf"
+                      class="external-link button is-normal is-rounded is-dark"
+                    >
+                      <span class="icon">
+                        <i class="fas fa-file-pdf"></i>
+                      </span>
+                      <span>Paper</span>
+                    </a>
+                  </span>
+                  <span class="link-block">
+                    <a
+                      href=""
+                      class="external-link button is-normal is-rounded is-dark"
+                    >
+                      <span class="icon">
+                        <i class="fab fa-github"></i>
+                      </span>
+                      <span>Code - To be updated</span>
+                    </a>
+                  </span>
+                  <!-- Dataset Link. -->
+                  <span class="link-block">
+                    <a
+                      href=""
+                      class="external-link button is-normal is-rounded is-dark"
+                    >
+                      <span class="icon">
+                        <i class="fa-solid fa-database"></i>
+                      </span>
+                      <span>Data</span>
+                    </a>
+                  </span>
+                <!-- Evaluation Images -->
+                  <span class="link-block">
+                      <!-- download="results.zip" Put this below href! -->
+                    <a
+                      href=""
+                      class="external-link button is-normal is-rounded is-dark"
+                    >
+                      <span class="icon">
+                       <i class="fa-solid fa-file-lines"></i>
+                      </span>
+                      <span>Results</span>
+                    </a>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Abstract. -->
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Closed-loop cloth manipulation needs the full 3D
+                state of the cloth, including its hidden layers, from a single
+                depth view and at camera rate. Diffusion-based estimators
+                can represent this ambiguity, but their iterative sampling is
+                too slow for control. We present FLOWCLOTH, a conditional
+                flow-matching estimator that predicts the full cloth mesh from
+                a partial point cloud in four Euler steps. On the TRTM
+                benchmark, with the same architecture and data, it is more
+                accurate than its diffusion counterpart and 25× faster, and it
+                attains a lower Chamfer and Hausdorff distance than the GNN
+                regressor TRTM. We then show that this benchmark does not
+                measure folding states: all three methods miss folded corners
+                by more than 100 mm on simulated table-top folds, and fine-
+                tuning FLOWCLOTH with ten thousand such folds reduces its
+                error to below 10 mm. On real cloth, fold data alone makes
+                an estimator predict folds on flat cloth; a relief on the training
+                observations and a template that carries the cloth size remove
+                them. On 39 real rollouts of a folding task (9.5k frames, four
+                cloths), replayed with identical inputs for all methods and with
+                three training seeds, FLOWCLOTH fits the observed cloth with
+                a Chamfer distance of 5.8 mm, against 12.1 mm for TRTM
+                fine-tuned with the same folds and 10.0 mm for the diffusion
+                model. It runs at 12.7 FPS on a consumer GPU, where the
+                diffusion model needs 1.2 s per frame, and with fixed sampling
+                noise and stabilised inputs its estimates jitter less than those of
+                TRTM.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--/ Abstract. -->
+    
+    <!-- Paper video. -->
+    <section class="section">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Video</h2>
+            <video controls preload>
+              <source src="./media/video.mp4" , type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--/ Paper video. -->
+
+    <!-- Contributions -->
+    <section class="section">
+      <div class="container">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <div class="content has-text-justified">
+              <h4>We propose FLOWCLOTH, a few-step generative estimator
+                  for real-time cloth state estimation, and study what it needs
+                  to work on a real folding task. Our contributions are::</h4>
+              <ul>
+                <li>
+                  Few-step flow matching for cloth state estimation
+                </li>
+                <li>
+                  Deployment-consistent training
+                </li>
+                <li>
+                  A real-world benchmark
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- / Contributions -->
+
+    <!-- FlowCloth -->
+    <section class="section">
+      <div class="container">
+        <h2 class="title is-3">FlowCloth</h2>
+        <div class="columns is-centered">
+          <div class="column is-full-width">
+            <div class="content has-text-justified">
+              <p>
+                Here comes the summary
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planning -->
+    <section class="section">
+      <div class="container">
+        <h3 class="title is-5">Planning with FlowCloth and CloSE</h3>
+        <div class="columns is-centered">
+          <div class="column is-full-width">
+            <div class="content has-text-justified">
+              <p>
+                High-level planning: We use the CloSE representation that tracks the folds
+                to reason over its current state and plan the high-level
+                intermediate states.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div id="planning-carousel" class="carousel results-carousel">
+          <div class="item item-cloth_1">
+            <video poster="" id="cloth_1" autoplay controls muted loop playsinline height="100%">
+              <source src="./media/Planning/Planning_Case_1.mp4"
+              type="video/mp4">
+            </video>
+          </div>
+          <div class="item item-cloth_2">
+            <video poster="" id="cloth_2" autoplay controls muted loop playsinline height="100%">
+              <source src="./media/Planning/Planning_Case_2.mp4"
+                      type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This website template is borrowed from
+              <a href="https://github.com/nerfies/nerfies.github.io">nerfies</a
+              >.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.3/dist/js/bulma-carousel.min.js"></script>
+    <script>
+      bulmaCarousel.attach("#planning-carousel", {
+        slidesToScroll: 1,
+        slidesToShow: 1,
+        autoplay: true,
+        autoplaySpeed: 20000,
+        infinite: true,
+      });
+    </script>
+  </body>
+</html>
